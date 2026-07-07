@@ -1,0 +1,47 @@
+import pandas as pd
+import requests
+import sqlite3
+data = [
+    {
+        "Title": "A Light in the Attic",
+        "Price": "£51.77",
+        "Rating": "Three",
+        "Stock": "In stock"
+    },
+    {
+        "Title": "Tipping the Velvet",
+        "Price": "£53.74",
+        "Rating": "One",
+        "Stock": "In stock"
+    },
+    {
+        "Title": "Soumission",
+        "Price": "£50.10",
+        "Rating": "One",
+        "Stock": "In stock"
+    }
+]
+
+df = pd.DataFrame(data)
+
+
+df.to_csv("books.csv", index=False)
+print(df)
+
+df.to_excel("books.xlsx", index=False)
+print(df)
+
+df.to_xml("books.xml", index=False)
+print(df)
+conn = sqlite3.connect("books.db")
+df.to_sql("books", conn, index=False, if_exists="replace")
+print(df)
+
+response = requests.get("https://books.toscrape.com/")
+print(response.text)
+
+response = requests.get("https://books.toscrape.com/")
+print(response.headers)
+
+response = requests.get("https://books.toscrape.com/")
+print(response.status_code)
